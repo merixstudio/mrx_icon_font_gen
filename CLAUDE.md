@@ -6,8 +6,9 @@ Guidance for Claude Code when working in this repository.
 
 `mrx_icon_font_gen` — a Dart command-line application that generates an icon
 font (TTF) and an accompanying Dart `IconData` class from a directory of SVG
-files. SVG paths are parsed with `petitparser` and converted to a TTF font
-locally via the `svg2ttf` implementation under `lib/src/svg2ttf`.
+files. SVG paths are parsed with `petitparser`, and the font is built via the
+[FlutterIcon](https://www.fluttericon.com) web tool (`FlutterIconClient`), so
+generation requires an internet connection.
 
 - Entry point: `bin/mrx_icon_font_gen.dart`
 - Main command: `create` (see `lib/src/command/create_command.dart`)
@@ -27,9 +28,9 @@ dart run bin/mrx_icon_font_gen.dart create   # run the generator locally
 
 - `lib/src/command/` — CLI command definitions
 - `lib/src/parser/path/` — SVG path grammar and command/argument model
-- `lib/src/svg2ttf/` — SVG → TTF font conversion (snft tables, glyf, cmap, …)
 - `lib/src/config_generator/` — generates the Dart config / `IconData` output
-- `lib/src/directory_scanner/`, `lib/src/flutter_icon_client/`, `lib/src/util/`
+- `lib/src/flutter_icon_client/` — uploads icons to FlutterIcon and downloads the font
+- `lib/src/directory_scanner/`, `lib/src/util/`
 - `test/unit-tests/` — mirrors `lib/src` structure
 
 ## Conventions (rules)
