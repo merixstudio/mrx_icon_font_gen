@@ -28,12 +28,10 @@ class EllipticalArcCommand extends Command {
   /// [command] must be either `'a'` or `'A'`.
   EllipticalArcCommand({
     String? command,
-    bool? isRelative,
-    required EllipticalArcArgumentSequence commandArguments,
+    super.isRelative,
+    required EllipticalArcArgumentSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a list of [CurveToCommand]s being an approximation of transformed
@@ -236,7 +234,7 @@ class EllipticalArcCommand extends Command {
                   bezierPoints[i + 1],
                   bezierPoints[i + 2],
                 ],
-              )
+              ),
             ],
           ),
         ),

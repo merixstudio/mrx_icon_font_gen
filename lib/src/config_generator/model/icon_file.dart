@@ -17,7 +17,7 @@ import 'package:xml/xml.dart';
 
 class IconFile {
   static Parser? _pathParser;
-  static Parser? _transformParser;
+  static late Parser? _transformParser;
 
   List<Command>? _svgPath;
   final File file;
@@ -90,7 +90,7 @@ class IconFile {
     final result = _pathParser!.parse(
       path.attributes.firstWhere((a) => a.name.toString() == 'd').value.trim(),
     );
-    if (result.isFailure) {
+    if (result is Failure) {
       _error =
           '${result.message}\n At: ${result.buffer.substring(result.position)}';
       return;

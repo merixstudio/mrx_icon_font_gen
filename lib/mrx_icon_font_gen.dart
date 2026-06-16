@@ -1,7 +1,7 @@
 export 'package:mrx_icon_font_gen/src/parser/path/model/arguments/coordinate_pair.dart'
     show CoordinatePair;
 export 'package:mrx_icon_font_gen/src/parser/path/model/arguments/coordinate_pair_sequence.dart'
-    show CoordinatePairSequence, CoordinatePairDouble, CoordinatePairTriplet;
+    show CoordinatePairDouble, CoordinatePairSequence, CoordinatePairTriplet;
 export 'package:mrx_icon_font_gen/src/parser/path/model/arguments/coordinate_sequence.dart'
     show CoordinateSequence;
 export 'package:mrx_icon_font_gen/src/parser/path/model/arguments/curve_to_coordinate_sequence.dart'

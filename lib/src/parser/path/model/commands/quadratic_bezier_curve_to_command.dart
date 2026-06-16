@@ -22,12 +22,10 @@ class QuadraticBezierCurveToCommand extends Command {
   /// [command] must be either `'q'` or `'Q'`.
   QuadraticBezierCurveToCommand({
     String? command,
-    bool? isRelative,
-    required QuadraticBezierCurveToCoordinateSequence commandArguments,
+    super.isRelative,
+    required QuadraticBezierCurveToCoordinateSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a single-element list containing transformed

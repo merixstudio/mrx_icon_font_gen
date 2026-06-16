@@ -23,12 +23,10 @@ class HorizontalLineToCommand extends Command {
   /// [command] must be either `'h'` or `'H'`.
   HorizontalLineToCommand({
     String? command,
-    bool? isRelative,
-    required CoordinateSequence commandArguments,
+    super.isRelative,
+    required CoordinateSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a single-element list containing a [LineToCommand].

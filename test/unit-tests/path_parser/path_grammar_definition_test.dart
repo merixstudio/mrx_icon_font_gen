@@ -1,4 +1,5 @@
 import 'package:mrx_icon_font_gen/mrx_icon_font_gen.dart';
+import 'package:petitparser/core.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -68,7 +69,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -92,7 +93,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -112,7 +113,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -136,7 +137,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -144,7 +145,7 @@ void main() {
     test('Move to, incorrect number of arguments', () {
       var result = pathParser.parse('M');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -154,7 +155,7 @@ void main() {
 
       result = pathParser.parse('M 1.23');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -164,13 +165,13 @@ void main() {
 
       result = pathParser.parse('M 1.23, 2.34,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
 
       result = pathParser.parse('M 1.23, 2.34, 3.45');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -207,7 +208,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -242,7 +243,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -273,7 +274,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -308,7 +309,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -316,7 +317,7 @@ void main() {
     test('Line to, incorrect number of arguments', () {
       var result = pathParser.parse('M 0 0 L');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -326,7 +327,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 L 1.23');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -336,7 +337,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 L 1.23,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -346,7 +347,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 L 1.23, 2.34, 3.45');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -380,7 +381,7 @@ void main() {
                 1.23,
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -409,7 +410,7 @@ void main() {
                 2.34,
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -437,7 +438,7 @@ void main() {
                 1.23,
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -466,7 +467,7 @@ void main() {
                 2.34,
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -474,7 +475,7 @@ void main() {
     test('Horizontal line to, incorrect number of arguments', () {
       var result = pathParser.parse('M 0 0 H');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -484,7 +485,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 H 1.23,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -518,7 +519,7 @@ void main() {
                 1.23,
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -547,7 +548,7 @@ void main() {
                 2.34,
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -575,7 +576,7 @@ void main() {
                 1.23,
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -604,7 +605,7 @@ void main() {
                 2.34,
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -612,7 +613,7 @@ void main() {
     test('Vertical line to, incorrect number of arguments', () {
       var result = pathParser.parse('M 0 0 V');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -622,7 +623,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 V 1.23,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -846,7 +847,7 @@ void main() {
     test('Curve to, incorrect number of arguments', () {
       var result = pathParser.parse('M 0 0 C');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -856,7 +857,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 C 1.23, 2.34, 3.45, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -866,7 +867,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 C 1.23, 2.34, 3.45, 4.56, 5.67, 6.78,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -877,7 +878,7 @@ void main() {
       result =
           pathParser.parse('M 0 0 C 1.23, 2.34, 3.45, 4.56, 5.67, 6.78, 7.89');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1075,7 +1076,7 @@ void main() {
     test('Smooth curve to, incorrect number of arguments', () {
       var result = pathParser.parse('M 0 0 C');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1085,7 +1086,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 C 1.23, 2.34, 3.45, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1095,7 +1096,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 C 1.23, 2.34, 3.45, 4.56, 5.67, 6.78,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1106,7 +1107,7 @@ void main() {
       result =
           pathParser.parse('M 0 0 C 1.23, 2.34, 3.45, 4.56, 5.67, 6.78, 7.89');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1305,7 +1306,7 @@ void main() {
     test('Quadratic Bezier curve to, incorrect number of arguments', () {
       var result = pathParser.parse('M 0 0 Q');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1315,7 +1316,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 Q 1.23, 2.34, 3.45');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1325,7 +1326,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 Q 1.23, 2.34, 3.45, 4.56,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1335,7 +1336,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 C 1.23, 2.34, 3.45, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1374,7 +1375,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -1410,7 +1411,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -1443,7 +1444,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -1479,7 +1480,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -1487,7 +1488,7 @@ void main() {
     test('Smooth quadratic Bezier curve to, incorrect number of arguments', () {
       var result = pathParser.parse('M 0 0 T');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1497,7 +1498,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 T 1.23');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1507,7 +1508,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 T 1.23, 2.34,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1517,7 +1518,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 T 1.23, 2.34, 3.45');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1699,7 +1700,7 @@ void main() {
     test('Elliptical arc, incorrect number of arguments', () {
       var result = pathParser.parse('M 0 0 A');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1709,7 +1710,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 A 1.23, 2.34, 3.45, 0, 1, 4.56');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1719,7 +1720,7 @@ void main() {
 
       result = pathParser.parse('M 0 0 A 1.23, 2.34, 3.45, 0, 1, 4.56, 5.67,');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1731,7 +1732,7 @@ void main() {
         'M 0 0 A 1.23, 2.34, 3.45, 0, 1, 4.56, 5.67, 6.78, 7.89, 8.90, 1, 0, 9.01',
       );
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1744,7 +1745,7 @@ void main() {
       final result =
           pathParser.parse('M 0 0 A 1.23, 2.34, 3.45, 1.0, 0, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1754,7 +1755,7 @@ void main() {
 
       pathParser.parse('M 0 0 A 1.23, 2.34, 3.45, 0, 1.0, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1764,7 +1765,7 @@ void main() {
 
       pathParser.parse('M 0 0 A 1.23, 2.34, 3.45, 2, 0, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1774,7 +1775,7 @@ void main() {
 
       pathParser.parse('M 0 0 A 1.23, 2.34, 3.45, 0, 2, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1784,7 +1785,7 @@ void main() {
 
       pathParser.parse('M 0 0 A 1.23, 2.34, 3.45, -1, 0, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1794,7 +1795,7 @@ void main() {
 
       pathParser.parse('M 0 0 A 1.23, 2.34, 3.45, 0, -1, 4.56, 5.67');
       expect(
-        result.isFailure,
+        result is Failure,
         isTrue,
       );
       expect(
@@ -1821,7 +1822,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -1849,7 +1850,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -1871,7 +1872,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -1891,7 +1892,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });
@@ -1911,7 +1912,7 @@ void main() {
                 ),
               ],
             ),
-          )
+          ),
         ]),
       );
     });

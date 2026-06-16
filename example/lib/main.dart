@@ -48,8 +48,8 @@ class MyHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('mrx_icon_font_gen Demo'),
-        leading: Icon(ChessIcons.chess_solid),
+        title: const Text('mrx_icon_font_gen Demo'),
+        leading: const Icon(ChessIcons.chess_solid),
       ),
       body: Center(
         child: Table(
@@ -57,7 +57,9 @@ class MyHomePage extends StatelessWidget {
             _buildBackPiecesRow(isEven: true, color: blackPieceColor),
             _buildPawnsRow(isEven: false, color: blackPieceColor),
             ...List<TableRow>.generate(
-                4, (i) => _buildEmptyRow(isEven: i.isEven)),
+              4,
+              (i) => _buildEmptyRow(isEven: i.isEven),
+            ),
             _buildPawnsRow(isEven: true, color: whitePieceColor),
             _buildBackPiecesRow(isEven: false, color: whitePieceColor),
           ],
@@ -75,7 +77,7 @@ class MyHomePage extends StatelessWidget {
         TableCell(
           child: AspectRatio(
             aspectRatio: 1.0,
-            child: Container(
+            child: ColoredBox(
               color: isEven ? lightTileColor : darkTileColor,
               child: Center(
                 child: Icon(
@@ -89,7 +91,7 @@ class MyHomePage extends StatelessWidget {
         TableCell(
           child: AspectRatio(
             aspectRatio: 1.0,
-            child: Container(
+            child: ColoredBox(
               color: isEven ? darkTileColor : lightTileColor,
               child: Icon(
                 ChessIcons.pieces_chess_knight_solid,
@@ -101,7 +103,7 @@ class MyHomePage extends StatelessWidget {
         TableCell(
           child: AspectRatio(
             aspectRatio: 1.0,
-            child: Container(
+            child: ColoredBox(
               color: isEven ? lightTileColor : darkTileColor,
               child: Icon(
                 ChessIcons.pieces_chess_bishop_solid,
@@ -113,7 +115,7 @@ class MyHomePage extends StatelessWidget {
         TableCell(
           child: AspectRatio(
             aspectRatio: 1.0,
-            child: Container(
+            child: ColoredBox(
               color: isEven ? darkTileColor : lightTileColor,
               child: Icon(
                 ChessIcons.pieces_chess_queen_solid,
@@ -125,7 +127,7 @@ class MyHomePage extends StatelessWidget {
         TableCell(
           child: AspectRatio(
             aspectRatio: 1.0,
-            child: Container(
+            child: ColoredBox(
               color: isEven ? lightTileColor : darkTileColor,
               child: Icon(
                 ChessIcons.pieces_chess_king_solid,
@@ -137,7 +139,7 @@ class MyHomePage extends StatelessWidget {
         TableCell(
           child: AspectRatio(
             aspectRatio: 1.0,
-            child: Container(
+            child: ColoredBox(
               color: isEven ? darkTileColor : lightTileColor,
               child: Icon(
                 ChessIcons.pieces_chess_bishop_solid,
@@ -149,7 +151,7 @@ class MyHomePage extends StatelessWidget {
         TableCell(
           child: AspectRatio(
             aspectRatio: 1.0,
-            child: Container(
+            child: ColoredBox(
               color: isEven ? lightTileColor : darkTileColor,
               child: Icon(
                 ChessIcons.pieces_chess_knight_solid,
@@ -161,7 +163,7 @@ class MyHomePage extends StatelessWidget {
         TableCell(
           child: AspectRatio(
             aspectRatio: 1.0,
-            child: Container(
+            child: ColoredBox(
               color: isEven ? darkTileColor : lightTileColor,
               child: Icon(
                 ChessIcons.pieces_chess_rook_solid,
@@ -180,20 +182,20 @@ class MyHomePage extends StatelessWidget {
   }) {
     return TableRow(
       children: List<TableCell>.generate(
-          8,
-          (i) => TableCell(
-                child: AspectRatio(
-                  aspectRatio: 1.0,
-                  child: Container(
-                    color:
-                        (isEven == i.isEven) ? lightTileColor : darkTileColor,
-                    child: Icon(
-                      ChessIcons.pieces_chess_pawn_solid,
-                      color: color,
-                    ),
-                  ),
-                ),
-              )),
+        8,
+        (i) => TableCell(
+          child: AspectRatio(
+            aspectRatio: 1.0,
+            child: ColoredBox(
+              color: (isEven == i.isEven) ? lightTileColor : darkTileColor,
+              child: Icon(
+                ChessIcons.pieces_chess_pawn_solid,
+                color: color,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -202,16 +204,16 @@ class MyHomePage extends StatelessWidget {
   }) {
     return TableRow(
       children: List<TableCell>.generate(
-          8,
-          (i) => TableCell(
-                child: AspectRatio(
-                  aspectRatio: 1.0,
-                  child: Container(
-                    color:
-                        (isEven == i.isEven) ? lightTileColor : darkTileColor,
-                  ),
-                ),
-              )),
+        8,
+        (i) => TableCell(
+          child: AspectRatio(
+            aspectRatio: 1.0,
+            child: Container(
+              color: (isEven == i.isEven) ? lightTileColor : darkTileColor,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -5,7 +5,7 @@
 # Conventional directory for build output.
 build/
 
-coverage/
+coverage-report/
 doc/api/
 
 .DS_Store
