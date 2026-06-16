@@ -24,12 +24,10 @@ class MoveToCommand extends Command {
   /// [command] must be either `'m'` or `'M'`.
   MoveToCommand({
     String? command,
-    bool? isRelative,
-    required CoordinatePairSequence commandArguments,
+    super.isRelative,
+    required CoordinatePairSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a single-element list containing transformed [MoveToCommand].

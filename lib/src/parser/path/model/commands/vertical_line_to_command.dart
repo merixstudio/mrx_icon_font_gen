@@ -23,12 +23,10 @@ class VerticalLineToCommand extends Command {
   /// [command] must be either `'v'` or `'V'`.
   VerticalLineToCommand({
     String? command,
-    bool? isRelative,
-    required CoordinateSequence commandArguments,
+    super.isRelative,
+    required CoordinateSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a single-element list containing a [LineToCommand].

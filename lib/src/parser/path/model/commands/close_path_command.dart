@@ -21,10 +21,9 @@ class ClosePathCommand extends Command {
   /// [command] must be either `'z'` or `'Z'`.
   ClosePathCommand({
     String? command,
-    bool? isRelative,
+    super.isRelative,
   }) : super(
           name: command,
-          isRelative: isRelative,
         );
 
   /// Returns a single-element list containing `this`.

@@ -83,12 +83,9 @@ void main() {
 class _MockCommand extends Command {
   _MockCommand({
     String? command,
-    bool? isRelative,
-    CommandArguments? commandArguments,
+    super.isRelative,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   @override

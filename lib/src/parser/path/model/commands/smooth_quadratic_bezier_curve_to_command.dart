@@ -21,12 +21,10 @@ class SmoothQuadraticBezierCurveToCommand extends Command {
   /// [command] must be either `'t'` or `'T'`.
   SmoothQuadraticBezierCurveToCommand({
     String? command,
-    bool? isRelative,
-    required CoordinatePairSequence commandArguments,
+    super.isRelative,
+    required CoordinatePairSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a single-element list containing transformed

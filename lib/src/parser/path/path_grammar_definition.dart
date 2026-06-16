@@ -27,7 +27,7 @@ import 'package:petitparser/petitparser.dart';
 /// from W3C SVG documentation.
 class PathGrammarDefinition extends GrammarDefinition {
   @override
-  Parser start() => (ref0(svgPath)).end();
+  Parser start() => ref0(svgPath).end();
 
   Parser svgPath() => (((ref0(moveto) & ref0(wsp).star()).plus() &
                   (ref0(drawtoCommand) & ref0(wsp).star()).star())

@@ -21,12 +21,10 @@ class LineToCommand extends Command {
   /// [command] must be either `'l'` or `'L'`.
   LineToCommand({
     String? command,
-    bool? isRelative,
-    required CoordinatePairSequence commandArguments,
+    super.isRelative,
+    required CoordinatePairSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a single-element list containing transformed [LineToCommand].

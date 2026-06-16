@@ -22,12 +22,10 @@ class CurveToCommand extends Command {
   /// [command] must be either `'c'` or `'C'`.
   CurveToCommand({
     String? command,
-    bool? isRelative,
-    required CurveToCoordinateSequence commandArguments,
+    super.isRelative,
+    required CurveToCoordinateSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a single-element list containing transformed [CurveToCommand].

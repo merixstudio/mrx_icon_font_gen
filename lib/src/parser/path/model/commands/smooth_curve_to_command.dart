@@ -22,12 +22,10 @@ class SmoothCurveToCommand extends Command {
   /// [command] must be either `'s'` or `'S'`.
   SmoothCurveToCommand({
     String? command,
-    bool? isRelative,
-    required SmoothCurveToCoordinateSequence commandArguments,
+    super.isRelative,
+    required SmoothCurveToCoordinateSequence super.commandArguments,
   }) : super(
           name: command,
-          isRelative: isRelative,
-          commandArguments: commandArguments,
         );
 
   /// Returns a single-element list containing transformed

@@ -1096,7 +1096,7 @@ Matrix3 _buildRotationMatrix() {
   return Matrix3.identity()
     ..setColumn(
       2,
-      Vector3((20.0), (30.0), 1.0),
+      Vector3(20.0, 30.0, 1.0),
     )
     ..multiply(Matrix3.identity()..setRotationZ(2.0 * pi * 45.0 / 360.0))
     ..multiply(
