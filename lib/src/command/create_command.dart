@@ -43,7 +43,7 @@ class CreateCommand extends Command {
     );
     final List<GlyphDefinition> definitions =
         configGenerator.buildDefinitions();
-    configGenerator.generate();
+    configGenerator.generate(definitions);
 
     if (options.online) {
       final FlutterIconClient flutterIconClient = FlutterIconClient(

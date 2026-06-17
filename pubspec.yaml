@@ -1,5 +1,5 @@
 name: mrx_icon_font_gen
-description: A command-line application for generating an icon font from a set of SVG files using https://www.fluttericon.com
+description: A command-line application for generating an icon font from a set of SVG files, fully offline. An online FlutterIcon (https://www.fluttericon.com) generator is available as an opt-in fallback.
 version: 0.2.0
 repository: https://github.com/merixstudio/mrx_icon_font_gen
 issue_tracker: https://github.com/merixstudio/mrx_icon_font_gen/issues
@@ -15,7 +15,7 @@ dependencies:
   archive: ^4.0.9
   args: ^2.7.0
   crypto: ^3.0.7
-  http: ^0.13.5
+  http: ^1.6.0
   path: ^1.9.1
   petitparser: ^7.0.2
   vector_math: ^2.4.0

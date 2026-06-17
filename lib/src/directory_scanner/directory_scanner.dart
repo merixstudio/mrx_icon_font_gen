@@ -38,7 +38,14 @@ class DirectoryScanner {
         files.add(file);
       },
       onError: (error) => stderr.writeln(error),
-      onDone: () => completer.complete(files),
+      onDone: () {
+        // Sort alphabetically by path so the icon order (and therefore the
+        // assigned code points, font glyph order and generated Dart fields) is
+        // deterministic regardless of the filesystem's listing order. This
+        // keeps git diffs minimal when icons are added or removed.
+        files.sort((File a, File b) => a.path.compareTo(b.path));
+        completer.complete(files);
+      },
     );
     return completer.future;
   }
