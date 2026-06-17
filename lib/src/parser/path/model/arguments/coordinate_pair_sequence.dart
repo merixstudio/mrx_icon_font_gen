@@ -58,7 +58,7 @@ class CoordinatePairDouble extends CoordinatePairSequence {
   /// [CoordinatePair]s. Accepts only a list with a length of two.
   CoordinatePairDouble({
     required super.coordinatePairs,
-  })  : assert(coordinatePairs.length == 2);
+  }) : assert(coordinatePairs.length == 2);
 }
 
 /// An extension of [CoordinatePairSequence] that contains a list of
@@ -68,5 +68,5 @@ class CoordinatePairTriplet extends CoordinatePairSequence {
   /// [CoordinatePair]s. Accepts only a list with a length of three.
   CoordinatePairTriplet({
     required super.coordinatePairs,
-  })  : assert(coordinatePairs.length == 3);
+  }) : assert(coordinatePairs.length == 3);
 }

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:mrx_icon_font_gen/src/config_generator/model/generator_options.dart';
+import 'package:mrx_icon_font_gen/src/config_generator/model/glyph_definition.dart';
 import 'package:mrx_icon_font_gen/src/config_generator/model/icon_file.dart';
 import 'package:path/path.dart' as p;
 
@@ -22,42 +23,65 @@ class ConfigGenerator {
       );
     }
     configFile.writeAsStringSync(
-      _buildJson(),
+      _buildJson(buildDefinitions()),
       flush: true,
     );
   }
 
-  String _buildJson() {
+  /// Resolves every parsed [files] entry into a [GlyphDefinition], assigning a
+  /// Dart-safe name (de-duplicating collisions) and a sequential code point
+  /// starting at `0xE800`.
+  ///
+  /// The result is the single source of truth for names and code points shared
+  /// by the `config.json`, the offline TTF font and the generated Dart class.
+  List<GlyphDefinition> buildDefinitions() {
     int code = 0xE800;
-    final Map<String, dynamic> glyphs = {};
+    final Set<String> usedNames = {};
+    final List<GlyphDefinition> definitions = [];
     final int prefixLength = p.canonicalize(options.from).length + 1;
     for (final IconFile file in files) {
       String name = _convertToDartName(
         file.file.absolute.path.substring(prefixLength),
       );
-      if (glyphs.containsKey(name)) {
+      if (usedNames.contains(name)) {
         int i = 2;
-        while (glyphs.containsKey('$name$i')) {
+        while (usedNames.contains('$name$i')) {
           i++;
         }
         name += i.toString();
       }
-      final Map<String, dynamic> glyph = <String, dynamic>{
-        'uid': file.uid,
-        'css': name,
-        'code': code++,
-        'src': 'custom_icons',
-        'selected': true,
-        'svg': {
-          'path': file.svgPath.join(),
-          'width': file.width.round(),
-        },
-        'search': [
-          name,
-        ],
-      };
-      glyphs[name] = glyph;
+      usedNames.add(name);
+      definitions.add(
+        GlyphDefinition(
+          uid: file.uid,
+          name: name,
+          code: code++,
+          svgPath: file.svgPath,
+          width: file.width.round(),
+        ),
+      );
     }
+    return definitions;
+  }
+
+  String _buildJson(List<GlyphDefinition> definitions) {
+    final List<Map<String, dynamic>> glyphs = [
+      for (final GlyphDefinition definition in definitions)
+        <String, dynamic>{
+          'uid': definition.uid,
+          'css': definition.name,
+          'code': definition.code,
+          'src': 'custom_icons',
+          'selected': true,
+          'svg': {
+            'path': definition.svgPath.join(),
+            'width': definition.width,
+          },
+          'search': [
+            definition.name,
+          ],
+        },
+    ];
     final Map<String, dynamic> config = {
       'name': options.className,
       'css_prefix_text': '',
@@ -65,7 +89,7 @@ class ConfigGenerator {
       'hinting': true,
       'units_per_em': 1000,
       'ascent': 850,
-      'glyphs': glyphs.values.toList(),
+      'glyphs': glyphs,
     };
 
     return jsonEncode(config);

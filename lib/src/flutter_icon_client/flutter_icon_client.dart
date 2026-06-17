@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:http/http.dart';
 import 'package:mrx_icon_font_gen/src/config_generator/model/generator_options.dart';
+import 'package:mrx_icon_font_gen/src/util/string_util.dart';
 import 'package:path/path.dart' as p;
 
 class FlutterIconClient {
@@ -72,7 +73,7 @@ class FlutterIconClient {
       case 'dart':
         return p.join(
           options.outFlutter,
-          '${_toSnakeCase(options.className)}.dart',
+          '${StringUtil.toSnakeCase(options.className)}.dart',
         );
       case 'json':
         return p.join(options.outConfig, 'config.json');
@@ -80,12 +81,5 @@ class FlutterIconClient {
         return p.join(options.outFont, '${options.className}.ttf');
     }
     return null;
-  }
-
-  String _toSnakeCase(String name) {
-    final RegExp exp = RegExp('(?<=[a-z])[A-Z]');
-    return name
-        .replaceAllMapped(exp, (Match m) => '_${m.group(0) ?? ''}')
-        .toLowerCase();
   }
 }

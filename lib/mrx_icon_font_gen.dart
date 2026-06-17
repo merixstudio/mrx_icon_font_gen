@@ -1,3 +1,31 @@
+export 'package:mrx_icon_font_gen/src/config_generator/model/glyph_definition.dart'
+    show GlyphDefinition;
+export 'package:mrx_icon_font_gen/src/font_generator/dart_class_generator.dart'
+    show DartClassGenerator;
+export 'package:mrx_icon_font_gen/src/font_generator/geometry/cubic_to_quadratic.dart'
+    show QuadraticSegment, cubicToQuadratic, pointsClose;
+export 'package:mrx_icon_font_gen/src/font_generator/geometry/point.dart'
+    show Point;
+export 'package:mrx_icon_font_gen/src/font_generator/io/byte_writer.dart'
+    show ByteWriter;
+export 'package:mrx_icon_font_gen/src/font_generator/model/font_glyph.dart'
+    show FontGlyph;
+export 'package:mrx_icon_font_gen/src/font_generator/model/glyph.dart'
+    show GlyphOutline;
+export 'package:mrx_icon_font_gen/src/font_generator/model/glyph_contour.dart'
+    show GlyphContour;
+export 'package:mrx_icon_font_gen/src/font_generator/model/glyph_point.dart'
+    show GlyphPoint;
+export 'package:mrx_icon_font_gen/src/font_generator/path_to_glyph_converter.dart'
+    show PathToGlyphConverter;
+export 'package:mrx_icon_font_gen/src/font_generator/table/cmap_table.dart'
+    show CmapTable;
+export 'package:mrx_icon_font_gen/src/font_generator/table/glyf_table.dart'
+    show GlyfTable;
+export 'package:mrx_icon_font_gen/src/font_generator/table/loca_table.dart'
+    show LocaTable;
+export 'package:mrx_icon_font_gen/src/font_generator/ttf_font_builder.dart'
+    show TtfFontBuilder;
 export 'package:mrx_icon_font_gen/src/parser/path/model/arguments/coordinate_pair.dart'
     show CoordinatePair;
 export 'package:mrx_icon_font_gen/src/parser/path/model/arguments/coordinate_pair_sequence.dart'

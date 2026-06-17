@@ -6,12 +6,14 @@ class GeneratorOptions {
   static const String outFontOption = 'out-font';
   static const String outFlutterOption = 'out-flutter';
   static const String classNameOption = 'class-name';
+  static const String onlineOption = 'online';
 
   late final String from;
   late final String outConfig;
   late final String outFont;
   late final String outFlutter;
   late final String className;
+  late final bool online;
 
   static final ArgParser argParser = ArgParser()
     ..addOption(
@@ -46,6 +48,11 @@ class GeneratorOptions {
       help: 'Name of the class containing icon definitions',
       valueHelp: 'CLASSNAME',
       defaultsTo: 'AppIcons',
+    )
+    ..addFlag(
+      onlineOption,
+      help: 'Use the legacy FlutterIcon.com online generator instead of the '
+          'offline Dart generator',
     );
 
   GeneratorOptions({
@@ -54,6 +61,7 @@ class GeneratorOptions {
     required this.outFont,
     required this.outFlutter,
     required this.className,
+    this.online = false,
   });
 
   GeneratorOptions.fromArgResults(ArgResults argResults) {
@@ -62,5 +70,6 @@ class GeneratorOptions {
     outFont = argResults[outFontOption] as String;
     outFlutter = argResults[outFlutterOption] as String;
     className = argResults[classNameOption] as String;
+    online = argResults[onlineOption] as bool;
   }
 }
